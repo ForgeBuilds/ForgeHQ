@@ -4,6 +4,8 @@ import ScreenshotFrame from "./ScreenshotFrame";
 import mcpusage from "../src/assets/mcpsection.png";
 import chatPreview from "../src/assets/chat.png";
 import aiSettings from "../src/assets/aisettings.png";
+import updatehelp from "../src/assets/updatehelp.png";
+import updateHelp2 from  "../src/assets/updatehelp2.png";
 
 const docGroups = [
   {
@@ -113,6 +115,7 @@ const agentTools = [
     "Play, search, and edit playlists through a connected account.",
   ],
   ["mcp_server", "Access tools exposed by a configured MCP server."],
+  ["ask_user", "Asks users questions by presenting a modal when it needs more clarity."]
 ] as const;
 
 const devRequirements = ["Node.js and npm", "Git", "Electron", "A GitHub account"];
@@ -256,14 +259,14 @@ export default function Documentation() {
     <div className="docs-page">
       <div className="site-shell docs-layout">
         <aside className="docs-sidebar" aria-label="Documentation contents">
-          <p className="docs-sidebar-title">Struct handbook</p>
+          {/* <p className="docs-sidebar-title">Struct handbook</p> */}
 
           <div className="docs-search">
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter chapters"
+              placeholder="Search"
               aria-label="Filter documentation chapters"
               className="field"
             />
@@ -321,7 +324,6 @@ export default function Documentation() {
           </div>
 
           <header className="docs-header">
-            <p className="eyebrow">Struct handbook</p>
             <h1>Documentation</h1>
             <p>
               Everything from installing Struct to running a safe, repeatable
@@ -329,9 +331,10 @@ export default function Documentation() {
               problem you are trying to solve.
             </p>
             <div className="docs-chips">
-              <span className="chip">30 chapters</span>
-              <span className="chip">Updated November 2026</span>
-              <span className="chip">Beginner friendly</span>
+              {/* <span className="chip">30 chapters</span> */}
+              <span className="chip">Updated December 2026</span>
+              <span className = "text-[11.5px] my-3">The UserInterface may look different as ongoing updates can have changes</span>
+              
             </div>
 
             <div className="docs-quick">
@@ -370,7 +373,6 @@ export default function Documentation() {
               <ScreenshotFrame
                 src={chatPreview}
                 alt="The Struct desktop workspace with an agent conversation"
-                title="Struct workspace"
               />
               <h3>What you get</h3>
               <ul>
@@ -396,11 +398,7 @@ export default function Documentation() {
               </ul>
               <Callout title="What Struct does not do">
                 <p>
-                  Struct does not silently take ownership of your repository.
-                  The agent is a collaborator: it works from the context you
-                  provide and the files it is allowed to inspect, while you keep
-                  control of consequential changes. It is not a replacement for
-                  version control, tests, or reading the diff.
+                  Do unauthorized tasks such as editing, deleting, creating, or modifying any thing without explicit commands.
                 </p>
               </Callout>
             </DocSection>
@@ -444,7 +442,7 @@ export default function Documentation() {
               </div>
               <h3>Hardware and network</h3>
               <ul>
-                <li>4 GB of RAM minimum; 8 GB or more for comfortable use.</li>
+                <li>4 GB of RAM minimum(Idle ram usage varies upon devices); 8 GB or more for comfortable use.</li>
                 <li>
                   A few hundred megabytes for the app, plus space for chat
                   history, models, and project files.
@@ -469,7 +467,7 @@ export default function Documentation() {
 
             <DocSection id="installation" title="Installation">
               <p>
-                Struct is distributed through GitHub Releases. Use the Downloads
+                Struct is distributed through GitHub Releases or through <a href = "https://forgebuilds.github.io/ForgeHQ/downloads">here</a>. Use the Downloads
                 page to get the installer for your operating system, or build the
                 application from source if you need unreleased changes.
               </p>
@@ -544,11 +542,10 @@ export default function Documentation() {
               <Steps
                 items={[
                   {
-                    title: "Read the welcome screen",
+                    title: "Explore",
                     body: (
                       <>
-                        Struct explains the basics and asks whether you want to
-                        sign in. An account is optional for local features.
+                        Look around and get comfortable with the app.
                       </>
                     ),
                   },
@@ -701,50 +698,13 @@ Before finishing:
 
             <DocSection id="updating" title="Updating Struct">
               <p>
-                New builds are published through GitHub Releases. Updating is
-                usually a matter of quitting the app, installing the newer build,
-                and reopening your workspace.
+                New builds are published through GitHub Releases or the website.
               </p>
-              <Steps
-                items={[
-                  {
-                    title: "Check the current version",
-                    body: (
-                      <>
-                        Find the version in Struct&apos;s settings or about
-                        panel, then compare it with the latest release notes.
-                      </>
-                    ),
-                  },
-                  {
-                    title: "Back up important work",
-                    body: (
-                      <>
-                        Commit or stash changes before updating. The installer
-                        should preserve app data, but a backup is cheap insurance.
-                      </>
-                    ),
-                  },
-                  {
-                    title: "Install the newer build",
-                    body: (
-                      <>
-                        Download the matching package and install it over the
-                        existing app. Close Struct first so files are not in use.
-                      </>
-                    ),
-                  },
-                  {
-                    title: "Reopen and verify",
-                    body: (
-                      <>
-                        Confirm your workspace, chat history, and provider
-                        settings are present, then send a short test prompt.
-                      </>
-                    ),
-                  },
-                ]}
-              />
+              <ScreenshotFrame src = {updateHelp2} />
+              
+              <p className = "font-[13.5px] text-black-600">Second step</p>
+              <ScreenshotFrame src = {updatehelp} />
+              
               <Callout title="Beta software" warning>
                 <p>
                   Struct is in beta. Features, settings, and data formats may
@@ -851,11 +811,11 @@ Before finishing:
                 approval alone is not a substitute for reviewing the resulting
                 diff.
               </p>
-              <ScreenshotFrame
+              {/* <ScreenshotFrame
                 src={chatPreview}
                 alt="Chat interface with an agent conversation"
                 title="Chat section"
-              />
+              /> */}
 
               <Callout title="Context is selected">
                 <p>
