@@ -1,0 +1,1 @@
+var e=`/ForgeHQ/assets/chat-x749kzRD.png`;export{e as t};
