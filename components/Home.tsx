@@ -1,7 +1,8 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoLogoGithub } from "react-icons/io5";
 import { MaintenanceBanner } from "./alert";
-import chatPreview from "../src/assets/chat.png";
+import structDemo from "../src/assets/Recording_11_17_2026_4_44_06_PM (2).mp4";
 
 const steps = [
   {
@@ -29,6 +30,14 @@ const textLink =
   "inline-flex items-center gap-2 text-sm font-medium text-ink-2 underline decoration-transparent underline-offset-4 transition hover:gap-2.5 hover:text-accent hover:decoration-accent/40";
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 1.3;
+    }
+  }, []);
+
   return (
     <div className="relative overflow-clip">
       <MaintenanceBanner message="Github and google login methods are currently down. Stay updated!" variant="info" />
@@ -36,12 +45,12 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:pt-28">
         <div className="rise max-w-4xl">
           <h1 className="max-w-4xl text-balance text-[clamp(3.2rem,7.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.038em] text-ink">
-            Software made to be used, not admired.
+            Software made to be used.
           </h1>
 
           <div className="mt-8 grid max-w-4xl grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
             <p className="max-w-[38rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
-              Forge is a small github organization that builds software projects. Struct is our
+              Forge is a small github organization (Not a legal entity) that builds software projects. Struct is our
               current project: a desktop workspace for working with an AI coding
               agent.
             </p>
@@ -63,21 +72,28 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-y-1 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint [&>span+span]:before:content-['·']">
-            <span>Desktop app</span>
-            <span>Local-first</span>
+          <div className="mt-7 flex flex-wrap items-center gap-y-1 font-calibri text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint">
+            
             <span>Free to use</span>
           </div>
         </div>
 
         <figure className="rise rise-delay-2 mt-12 sm:mt-16 lg:mt-20">
-          <img
-            src={chatPreview}
-            alt="The Struct desktop workspace with an agent conversation"
+          <video
+            ref={videoRef}
+            width={640}
+            height={360}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
             className="block w-full rounded-2xl shadow-deep"
-          />
-          <figcaption className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-faint">
-            Struct — agent workspace
+          >
+            <source src={structDemo} type="video/mp4" />
+          </video>
+          <figcaption className="mt-3 font-calibri text-[0.64rem] uppercase tracking-[0.12em] text-faint">
+            Struct
           </figcaption>
         </figure>
       </section>
@@ -105,10 +121,10 @@ export default function Home() {
           <div className="mt-1 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8 lg:gap-12">
             {steps.map((step) => (
               <article
-                className="border-t border-line pt-5"
+                className=" pt-5"
                 key={step.number}
               >
-                <span className="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-faint">
+                <span className="block font-calibri text-[0.62rem] uppercase tracking-[0.14em] text-faint">
                   {step.number}
                 </span>
                 <h3 className="mt-4 text-[1.55rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink">
@@ -123,7 +139,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-line py-16 sm:py-20 lg:py-24">
+      <section className=" py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-5 sm:px-6 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
           <div>
             <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-faint">
