@@ -32,7 +32,8 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-xs text-[0.82rem] leading-[1.7] text-muted">
               A small studio building software made to be used, not admired.
-              Struct is our current project. (not an actual legal entity, just a github org)
+              Struct is our current project. <br></br>
+              (Not an actual legal entity, just a github org)
             </p>
             <div className="mt-5 flex gap-2">
               <a
@@ -95,7 +96,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-5 text-[0.72rem] text-faint sm:flex-row sm:items-center lg:mt-16">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 pt-5 text-[0.72rem] text-faint sm:flex-row sm:items-center lg:mt-16">
           <span>© {new Date().getFullYear()} Forge. All rights reserved.</span>
           <span>Struct is free to use</span>
         </div>

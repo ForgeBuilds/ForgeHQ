@@ -74,7 +74,7 @@ export default function Navbar() {
             href="https://github.com/ForgeBuilds/Struct"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[2.45rem] items-center gap-1.5 rounded-[0.55rem] bg-ink px-3.5 py-2 text-[0.83rem] font-medium text-cream transition hover:-translate-y-px hover:bg-[#2f2c26]"
+            className="inline-flex min-h-[2.45rem] items-center gap-1.5 rounded-[0.55rem] bg-ink px-3.5 py-2 text-[0.83rem] font-medium text-cream transition hover:-translate-y-px hover:bg-(--fill-2)"
           >
             <IoLogoGithub className="h-4 w-4" aria-hidden="true" />
             <span>GitHub</span>
