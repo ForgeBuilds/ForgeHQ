@@ -63,7 +63,7 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:pt-28">
         <div className="rise max-w-4xl">
           <h1 className="max-w-4xl text-balance text-[clamp(3.2rem,7.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.038em] text-ink">
-            Software made to be used.
+            Software For all
           </h1>
 
           <div className="mt-8 grid max-w-4xl grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
@@ -116,9 +116,9 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="py-16 sm:py-20 lg:py-28">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+      <section className=" block py-16 sm:py-20 lg:py-28">
+        <div className=" block mx-auto w-full max-w-6xl px-5 sm:px-6">
+          <div className="inline-block items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
               <h2 className="mt-3 text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.038em] text-ink">
                 Meet Struct
@@ -157,19 +157,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="py-26 sm:py-30 lg:py-34">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
           <div>
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-faint">
+            <p className="font-calibri text-[0.66rem] uppercase tracking-[0.16em] text-faint">
               Bring your own model
             </p>
             <h2 className="mt-4 text-balance text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.038em] text-ink">
-              Works with <span className="text-[#f97316]">any provider.</span>
+              Works with almost all providers
             </h2>
             <p className="mt-5 max-w-[34rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
               Struct is provider-independent. Paste in an API key from
               OpenAI, Anthropic, Gemini, Groq, Mistral, xAI, DeepSeek, or
-              OpenRouter — or point it at any compatible endpoint with its
+              OpenRouter or point it at any compatible endpoint with its
               base URL and model name. Prefer to stay local? Run Ollama on
               your own machine. Either way, you keep control of cost,
               privacy, and latency.
@@ -221,10 +221,10 @@ export default function Home() {
       <section className=" py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-5 sm:px-6 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
           <div>
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-faint">
+            <p className="font-calibri text-[0.66rem] uppercase tracking-[0.16em] text-faint">
               The idea
             </p>
-            <p className="mt-5 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-faint">
+            <p className="mt-5 font-calibri text-[0.64rem] uppercase tracking-[0.12em] text-faint">
               A beta tester
             </p>
           </div>
@@ -234,9 +234,7 @@ export default function Home() {
               “The agent should feel like a capable teammate. One that shows its
               work, and leaves the final decision to you.”
             </blockquote>
-            <p className="my-10 text-[0.92rem] leading-[1.72] text-muted">
-              Every consequential change is reviewable. That is the whole point.
-            </p>
+            
           </div>
         </div>
       </section>

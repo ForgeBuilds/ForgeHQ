@@ -6,7 +6,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-import Grainient from './component/Grainient';
+import SideRays from './component/SideRays';
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import AuthModal from "../components/AuthModal";
@@ -34,17 +34,38 @@ function PageContent() {
   return (
     
     <div className="relative min-h-screen overflow-clip">
-      {/* Credits to reactbits.dev — Grainient with React Bits demo defaults
-          (dark flowing gradient, intro reveal, cursor stir). The component
+      {/* Credits to reactbits.dev — SideRays: warm shafts of light fanning
+          in from the top-right, leaning toward the cursor. The component
           fills its parent at 100% height, so a fixed full-viewport,
-          click-transparent wrapper sizes it; wrapper bg matches the
-          gradient's first color so nothing flashes before the first frame. */}
+          click-transparent wrapper sizes it; wrapper bg is the dark base
+          the (transparent) canvas composites over, so nothing flashes
+          before the first frame. */}
       <div
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
         style={{ backgroundColor: "#120f17" }}
         aria-hidden="true"
       >
-        <Grainient />
+        <SideRays
+          rayColor1="#FFC46B"
+          rayColor2="#96c8ff"
+          origin="top-right"
+          speed={2.5}
+          intensity={2}
+          spread={2}
+          density={5}
+          followMouse
+          blend={0.6}
+          sharpness={0.5}
+          tilt={0}
+          falloff={1.6}
+          glow={1}
+          saturation={1}
+          dust={0}
+          mouseInfluence={0.5}
+          intro
+          lightMode={false}
+          opacity={1}
+        />
       </div>
 
       <Navbar />

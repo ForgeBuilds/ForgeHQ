@@ -61,9 +61,9 @@ body {
   color: var(--ink);
 }
 
-/* Page background is the Grainient canvas (src/App.tsx). The old CSS
+/* Page background is the SideRays canvas (src/App.tsx). The old CSS
    gradient layer that sat above it — including its white radial wash —
-   has been removed so Grainient shows through unfiltered. */
+   has been removed so the rays show through unfiltered. */
 
 /* Fine paper grain. */
 body::after {
@@ -1342,9 +1342,9 @@ img {
 }
 
 .docs-nav-group p {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.5rem;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: 0.58rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1387,7 +1387,7 @@ img {
 .docs-header h1 {
   margin: 0.9rem 0 0;
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: clamp(2.8rem, 5.5vw, 4.4rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -1796,7 +1796,7 @@ img {
   width: min(100% - 2.75rem, 52rem);
   margin-inline: auto;
   /* Solid panel so page text never sits directly on the bright end of
-     the Grainient gradient (cream text on #fed7aa washes out). */
+     the animated background (light text washes out on bright patches). */
   border: 1px solid rgba(247, 243, 234, 0.18);
   border-radius: var(--radius-lg);
   background: rgba(16, 12, 20, 0.92);
@@ -2681,7 +2681,6 @@ img {
 /* ── Banner ───────────────────────────────────────────────── */
 
 .banner {
-  border-bottom: 1px solid var(--line);
   font-size: 0.8rem;
 }
 

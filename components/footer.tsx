@@ -15,7 +15,7 @@ const forgeLinks = [
 
 export default function Footer() {
   return (
-    <footer className=" bg-paper py-14 sm:py-16 lg:py-30 border-t border-black">
+    <footer className=" bg-paper py-34 sm:py-26 lg:py-46">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12">
           <div className="sm:col-span-2 lg:col-span-1">
@@ -31,9 +31,7 @@ export default function Footer() {
               <span>Forge</span>
             </Link>
             <p className="mt-4 max-w-xs text-[0.82rem] leading-[1.7] text-muted">
-              A small studio building software made to be used, not admired.
-              Struct is our current project. <br></br>
-              (Not an actual legal entity, just a github org)
+              (Not an actual legal entity, just a github org lol)
             </p>
             <div className="mt-5 flex gap-2">
               <a

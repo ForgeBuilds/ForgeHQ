@@ -22,7 +22,9 @@ import { ChatActivityGraph } from "../src/component/ChatActivityGraph";
  * were initiated, pulled from Supabase (see src/lib/chatActivity.ts) and
  * rendered as a GitHub-style heatmap.
  */
-export default function AccountMenu() {
+export default function AccountMenu({
+  variant = "desktop",
+}: { variant?: "desktop" | "mobile" } = {}) {
   const { user } = useAccount();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -74,14 +76,20 @@ export default function AccountMenu() {
   const menuRow =
     "flex min-h-[2.5rem] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[0.84rem] text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-[var(--ink)]";
 
+  const isMobile = variant === "mobile";
+
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className={isMobile ? "relative w-full basis-full" : "relative"}>
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex min-h-[2.45rem] items-center gap-2 rounded-[0.55rem] py-1 pl-1 pr-2 text-[0.82rem] font-medium text-[var(--ink-2)] transition-colors hover:bg-white/5"
+        className={
+          isMobile
+            ? "flex min-h-[2.45rem] w-full items-center gap-2 rounded-[0.55rem] py-1 pl-1 pr-2 text-[0.82rem] font-medium text-[var(--ink-2)] transition-colors hover:bg-white/5"
+            : "inline-flex min-h-[2.45rem] items-center gap-2 rounded-[0.55rem] py-1 pl-1 pr-2 text-[0.82rem] font-medium text-[var(--ink-2)] transition-colors hover:bg-white/5"
+        }
       >
         {user.avatarUrl ? (
           <img
@@ -94,7 +102,9 @@ export default function AccountMenu() {
             {initial}
           </span>
         )}
-        <span className="hidden max-w-28 truncate sm:block">{user.name}</span>
+        <span className={isMobile ? "max-w-28 truncate" : "hidden max-w-28 truncate sm:block"}>
+          {user.name}
+        </span>
         <IoChevronDown
           aria-hidden="true"
           className={`h-3.5 w-3.5 text-current opacity-50 transition-transform ${open ? "rotate-180" : ""}`}
@@ -110,7 +120,11 @@ export default function AccountMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-[min(360px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-3)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+            className={
+              isMobile
+                ? "relative mt-2 w-full origin-top overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[rgba(16,12,20,0.94)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+                : "absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-[min(360px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[rgba(16,12,20,0.94)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+            }
           >
             {/* Identity header — warm gradient panel, after the reference card. */}
             <div

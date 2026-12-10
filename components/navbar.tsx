@@ -114,7 +114,7 @@ export default function Navbar() {
             ))}
 
             <div className="mt-1.5 flex flex-wrap items-center gap-2 border-t border-line px-1 pb-1 pt-3">
-              <AccountMenu />
+              <AccountMenu variant="mobile" />
               <a
                 href="https://github.com/ForgeBuilds/Struct"
                 target="_blank"
