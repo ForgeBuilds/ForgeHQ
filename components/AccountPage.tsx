@@ -469,7 +469,7 @@ export default function AccountPage() {
           </div>
         )}
 
-        {/* Supabase not configured on this deployment */}
+        {/* shows if Supabase is not configured on this deployment */}
         {!isSupabaseConfigured && (
           <div className="account-section">
             <Alert tone="warning">
@@ -513,7 +513,7 @@ export default function AccountPage() {
               </button>
             </div>
             <p className="hero-note">
-              Free to create · no card required · cancel any time.
+              Free to create
             </p>
           </section>
         )}
@@ -533,12 +533,12 @@ export default function AccountPage() {
                   {(user.name || user.email || "A").charAt(0).toUpperCase()}
                 </span>
               )}
-              <div className="min-w-0">
-                <p className="account-name truncate">{user.name}</p>
+              <div className="min-w-0 py-7">
+                <p className="m-0 text-[12.5px]">{user.name}</p>
                 <p className="account-sub truncate">
                   {user.email || providerLabel(user.provider)}
                 </p>
-                <p className="account-meta">
+                <p className="text-[11.5px]">
                   Member since{" "}
                   {profile?.createdAt ? formatDate(profile.createdAt) : "—"}
                 </p>
@@ -548,7 +548,7 @@ export default function AccountPage() {
             {/* ── Profile ── */}
             <Section
               title="Profile"
-              description="Shows on this page and inside the Struct app."
+              description=""
               action={
                 dirty ? (
                   <span className="account-unsaved">Unsaved changes</span>

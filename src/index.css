@@ -1,15 +1,5 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Forge — warm editorial design system, dark edition.
-   The page background is the Grainient canvas (React Bits);
-   these tokens give the content drawn over it cream-on-dark
-   type and translucent dark surfaces. Roles flipped from the
-   original light theme: --ink/--ink-2 are now the light text
-   colors, --cream is dark (text on light buttons), --dark is
-   the darkest panel/code background.
-   ============================================================ */
-
 :root {
   color-scheme: dark;
 
@@ -1805,6 +1795,53 @@ img {
 .account-shell {
   width: min(100% - 2.75rem, 52rem);
   margin-inline: auto;
+  /* Solid panel so page text never sits directly on the bright end of
+     the Grainient gradient (cream text on #fed7aa washes out). */
+  border: 1px solid rgba(247, 243, 234, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(16, 12, 20, 0.92);
+  box-shadow: var(--shadow-deep);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Visibility pass for the account page: lift the dimmest text colors
+   and give interactive rows/fields enough backing to read on dark. */
+.account-page .account-section-desc,
+.account-page .body-text {
+  color: #ddd0bd;
+}
+
+.account-page .label {
+  color: #cfc2ae;
+}
+
+.account-page .account-sub,
+.account-page .account-meta,
+.account-page .hero-note,
+.account-page .account-loading,
+.account-page .dialog-footnote {
+  color: #b8a88f;
+}
+
+.account-page .field {
+  background: rgba(247, 243, 234, 0.09);
+  border-color: rgba(247, 243, 234, 0.28);
+}
+
+.account-page .row-button svg {
+  color: #b8a88f;
+}
+
+.account-page .account-dismiss {
+  background: rgba(247, 243, 234, 0.07);
+  color: #d8cbb8;
+}
+
+.account-page .dialog-panel {
+  background: rgba(20, 16, 26, 0.97);
+  border: 1px solid rgba(247, 243, 234, 0.18);
 }
 
 .account-header h1 {
@@ -1826,7 +1863,7 @@ img {
 }
 
 .account-identity {
-  display: flex;
+  display: block;
   align-items: center;
   gap: 0.9rem;
   margin-top: 2rem;
@@ -1865,6 +1902,7 @@ img {
   margin: 0.4rem 0 0;
   color: var(--faint);
   font-size: 0.72rem;
+  display:block;
 }
 
 .account-section {
@@ -1875,7 +1913,7 @@ img {
 
 .account-section-head {
   /* display: flex; */
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1rem;
@@ -1902,11 +1940,10 @@ img {
 }
 
 .field {
-  width: 100%;
-  border: 1px solid var(--line-strong);
+  width: 50%;
   border-radius: 0.55rem;
   padding: 0.65rem 0.8rem;
-  background: rgba(247, 243, 234, 0.06);
+  background: rgba(255, 255, 255, 0.075);
   color: var(--ink);
   font-size: 0.88rem;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
@@ -1947,9 +1984,9 @@ img {
 .field-reveal:hover {
   color: var(--ink);
 }
-
+/*Using display:block; instead of grid for better organization*/
 .account-form-grid {
-  display: grid;
+  display: block;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
@@ -2006,7 +2043,7 @@ img {
 }
 
 .row-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-strong);
 }
 
 .row-button {
@@ -2033,11 +2070,11 @@ img {
 }
 
 .row-button.is-danger {
-  color: #a33c2c;
+  color: #f87171;
 }
 
 .row-button.is-danger:hover {
-  color: #862f22;
+  color: #fca5a5;
 }
 
 .alert-line {
@@ -2048,30 +2085,30 @@ img {
 }
 
 .alert-error {
-  border-left-color: #b04b39;
-  color: #8c3b2d;
+  border-left-color: #e05d44;
+  color: #ffa08c;
 }
 
 .alert-success {
-  border-left-color: #4f7f62;
-  color: #3d6a50;
+  border-left-color: #4f9a6a;
+  color: #8fd0a8;
 }
 
 .alert-warning {
   border-left-color: var(--accent);
-  color: #8c4a28;
+  color: #fdba74;
 }
 
 .account-note {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #3d6a50;
+  color: #8fd0a8;
   font-size: 0.76rem;
 }
 
 .account-unsaved {
-  color: #8c4a28;
+  color: #fdba74;
   font-size: 0.72rem;
 }
 

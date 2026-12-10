@@ -1,18 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import { //Link, 
-  Link,
-  useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   IoChevronDown,
-  // IoChevronForward,
-  // IoLogOutOutline,
-  // IoPersonCircleOutline,
+  IoChevronForward,
+  IoDownloadOutline,
+  IoKeyOutline,
+  IoLogOutOutline,
+  IoPersonCircleOutline,
 } from "react-icons/io5";
-// import { signOut } from "../src/lib/auth";
+import { AnimatePresence, motion } from "motion/react";
 import { openAuthModal } from "../src/lib/authModal";
+import { signOut } from "../src/lib/auth";
 import { isSupabaseConfigured } from "../src/lib/supabase";
 import { useAccount } from "../src/lib/useAccount";
+import { ChatActivityGraph } from "../src/component/ChatActivityGraph";
 
+/**
+ * Navbar account menu, after Arihant Jain's Spectrum UI profile dropdown
+ * (21st.dev): gradient identity header, chat-activity graph, icon menu
+ * rows, red sign-out, and a footer row. The graph plots days Struct chats
+ * were initiated, pulled from Supabase (see src/lib/chatActivity.ts) and
+ * rendered as a GitHub-style heatmap.
+ */
 export default function AccountMenu() {
   const { user } = useAccount();
   const [open, setOpen] = useState(false);
@@ -53,7 +62,7 @@ export default function AccountMenu() {
       <button
         type="button"
         onClick={() => openAuthModal("sign-in")}
-        className="inline-flex min-h-[2.45rem] items-center px-2.5 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+        className="inline-flex min-h-[2.45rem] items-center px-2.5 py-2 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
       >
         Sign in
       </button>
@@ -62,69 +71,137 @@ export default function AccountMenu() {
 
   const initial = (user.name || user.email || "A").charAt(0).toUpperCase();
 
+  const menuRow =
+    "flex min-h-[2.5rem] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[0.84rem] text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-[var(--ink)]";
+
   return (
     <div ref={containerRef} className="relative">
-      <Link
-        
-        to = "/account"
-        className="inline-flex min-h-[2.45rem] items-center gap-2 rounded-[0.55rem] py-1 pl-1 pr-2 text-[0.82rem] font-medium text-ink-2 transition-colors hover:bg-ink/5"
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="inline-flex min-h-[2.45rem] items-center gap-2 rounded-[0.55rem] py-1 pl-1 pr-2 text-[0.82rem] font-medium text-[var(--ink-2)] transition-colors hover:bg-white/5"
       >
         {user.avatarUrl ? (
           <img
             src={user.avatarUrl}
             alt=""
-            className="grid h-7 w-7 place-items-center rounded-full bg-surface-2 object-cover text-[0.7rem] font-semibold text-ink-2"
+            className="h-7 w-7 rounded-full bg-[var(--surface-2)] object-cover"
           />
         ) : (
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-surface-2 text-[0.7rem] font-semibold text-ink-2">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--surface-2)] text-[0.7rem] font-semibold text-[var(--ink-2)]">
             {initial}
           </span>
         )}
         <span className="hidden max-w-28 truncate sm:block">{user.name}</span>
         <IoChevronDown
-          className={`h-3.5 w-3.5 text-current opacity-50 transition ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+          className={`h-3.5 w-3.5 text-current opacity-50 transition-transform ${open ? "rotate-180" : ""}`}
         />
-      </Link>
-{/* 
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-60 overflow-hidden rounded-xl border border-line bg-surface-0 shadow-deep"
-        >
-          <div className="p-4 bg-surface-2">
-            <p className="m-0 truncate text-[0.84rem] font-semibold text-ink">
-              {user.name}
-            </p>
-            <span className="mt-0.5 block truncate text-[0.72rem] text-faint">
-              {user.email || user.provider}
-            </span>
-          </div>
+      </button>
 
-          <div className=" p-1.5 text-ink">
-            <Link
-              to="/account"
-              onClick={() => setOpen(false)}
-              className="flex min-h-[2.35rem] w-full items-center gap-2 rounded-[0.45rem] px-2 py-1.5 text-left text-[0.82rem] text-muted transition-colors"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="menu"
+            aria-label="Account"
+            initial={{ opacity: 0, y: 6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-[min(360px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-3)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+          >
+            {/* Identity header — warm gradient panel, after the reference card. */}
+            <div
+              className="flex items-center gap-3 px-4 py-4"
             >
-              <IoPersonCircleOutline className="h-4.5 w-4.5" />
-              <span>Your profile</span>
-              <IoChevronForward className="ml-auto h-3.5 w-3.5 opacity-50" />
-            </Link>
+              {user.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt=""
+                  className="h-11 w-11 shrink-0 rounded-full bg-[#f7f3ea] object-cover"
+                />
+              ) : (
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#f7f3ea] text-[0.95rem] font-bold text-[#17121c]">
+                  {initial}
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="m-0 truncate text-[0.9rem] font-semibold leading-tight text-[#fff7ed]">
+                  {user.name}
+                </p>
+                <span className="mt-0.5 block truncate text-[0.72rem] leading-tight text-white/70">
+                  {user.email || user.provider}
+                </span>
+              </div>
+              {/*For future uses if this app turns into a for profit one*/}
+              {/* <span className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 font-mono text-[0.6rem] font-medium uppercase tracking-[0.08em] text-white/90">
+                {planLabel}
+              </span> */}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                void signOut();
-              }}
-              className="flex min-h-[2.35rem] w-full items-center gap-2 rounded-[0.45rem] px-2 py-1.5 text-left text-[0.82rem] text-muted transition-colors hover:bg-gray hover:text-ink"
-            >
-              <IoLogOutOutline className="h-4 w-4" />
-              <span>Sign out</span>
-            </button>
-          </div>
-        </div>
-      )} */}
+            {/* Chat-activity heatmap: chats initiated per day (Supabase). */}
+            <div className=" px-4 py-3.5">
+              <ChatActivityGraph userId={user.id} enabled={open} />
+            </div>
+
+            {/* Menu rows */}
+            <div className="p-1.5">
+              <Link
+                role="menuitem"
+                to="/account"
+                onClick={() => setOpen(false)}
+                className={menuRow}
+              >
+                <IoPersonCircleOutline aria-hidden="true" className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>Your profile</span>
+                <IoChevronForward aria-hidden="true" className="ml-auto h-3.5 w-3.5 opacity-40" />
+              </Link>
+              <Link
+                role="menuitem"
+                to="/documentation"
+                onClick={() => setOpen(false)}
+                className={menuRow}
+              >
+                <IoKeyOutline aria-hidden="true" className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>Provider guide</span>
+                <IoChevronForward aria-hidden="true" className="ml-auto h-3.5 w-3.5 opacity-40" />
+              </Link>
+              <Link
+                role="menuitem"
+                to="/downloads"
+                onClick={() => setOpen(false)}
+                className={menuRow}
+              >
+                <IoDownloadOutline aria-hidden="true" className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>Downloads</span>
+                <IoChevronForward aria-hidden="true" className="ml-auto h-3.5 w-3.5 opacity-40" />
+              </Link>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setOpen(false);
+                  void signOut();
+                }}
+                className="flex min-h-[2.5rem] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[0.84rem] text-[#f87171] transition-colors hover:bg-white/5"
+              >
+                <IoLogOutOutline aria-hidden="true" className="h-[1.1rem] w-[1.1rem] shrink-0" />
+                <span>Sign out</span>
+              </button>
+            </div>
+
+            {/* Footer row */}
+            <div className="">
+              
+              {/* <span className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-[var(--faint)]">
+                {profile?.byokEnabled ? "BYOK" : planLabel}
+              </span> */}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
