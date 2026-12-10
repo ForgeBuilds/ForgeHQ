@@ -6,7 +6,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-
+import Grainient from './component/Grainient';
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import AuthModal from "../components/AuthModal";
@@ -32,7 +32,21 @@ function ScrollToTop() {
 
 function PageContent() {
   return (
+    
     <div className="relative min-h-screen overflow-clip">
+      {/* Credits to reactbits.dev — Grainient with React Bits demo defaults
+          (dark flowing gradient, intro reveal, cursor stir). The component
+          fills its parent at 100% height, so a fixed full-viewport,
+          click-transparent wrapper sizes it; wrapper bg matches the
+          gradient's first color so nothing flashes before the first frame. */}
+      <div
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        style={{ backgroundColor: "#120f17" }}
+        aria-hidden="true"
+      >
+        <Grainient />
+      </div>
+
       <Navbar />
 
       {/* Global auth modal (sign in / sign up) — opened by the navbar. */}
@@ -41,7 +55,6 @@ function PageContent() {
       <main className="min-h-[65vh]">
         <Suspense fallback={<div className="mx-auto min-h-[50vh] w-full max-w-6xl px-5 sm:px-6" aria-label="Loading page" />}>
             <Routes>
-
             {/* Home */}
             <Route
               path="/"
@@ -125,7 +138,7 @@ function PageContent() {
                   </p>
                   <Link
                     to="/"
-                    className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-[#2f2c26]"
+                    className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10"
                   >
                     Back home
                   </Link>

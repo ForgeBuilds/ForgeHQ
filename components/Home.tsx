@@ -1,8 +1,26 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoLogoGithub } from "react-icons/io5";
 import { MaintenanceBanner } from "./alert";
+import { Globe } from "../src/component/Globe";
 import structDemo from "../src/assets/Recording_11_17_2026_4_44_06_PM (2).mp4";
+
+// Provider logos orbiting the globe. Simple Icons covers most majors;
+// OpenAI, Groq, and xAI fell back to their site favicons.
+const outerProviders = [
+  { name: "OpenAI", icon: "https://www.google.com/s2/favicons?domain=openai.com&sz=128" },
+  { name: "Anthropic", icon: "https://cdn.simpleicons.org/anthropic" },
+  { name: "Google Gemini", icon: "https://cdn.simpleicons.org/googlegemini" },
+  { name: "Groq", icon: "https://www.google.com/s2/favicons?domain=groq.com&sz=128" },
+  { name: "Mistral AI", icon: "https://cdn.simpleicons.org/mistralai" },
+];
+
+const innerProviders = [
+  { name: "xAI", icon: "https://www.google.com/s2/favicons?domain=x.ai&sz=128" },
+  { name: "DeepSeek", icon: "https://cdn.simpleicons.org/deepseek" },
+  { name: "OpenRouter", icon: "https://cdn.simpleicons.org/openrouter" },
+  { name: "Ollama", icon: "https://cdn.simpleicons.org/ollama" },
+];
 
 const steps = [
   {
@@ -23,9 +41,9 @@ const steps = [
 ];
 
 const primaryButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-[#2f2c26]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
 const quietButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/35";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/10";
 const textLink =
   "inline-flex items-center gap-2 text-sm font-medium text-ink-2 underline decoration-transparent underline-offset-4 transition hover:gap-2.5 hover:text-accent hover:decoration-accent/40";
 
@@ -135,6 +153,67 @@ export default function Home() {
                 </p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+          <div>
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-faint">
+              Bring your own model
+            </p>
+            <h2 className="mt-4 text-balance text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.038em] text-ink">
+              Works with <span className="text-[#f97316]">any provider.</span>
+            </h2>
+            <p className="mt-5 max-w-[34rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
+              Struct is provider-independent. Paste in an API key from
+              OpenAI, Anthropic, Gemini, Groq, Mistral, xAI, DeepSeek, or
+              OpenRouter — or point it at any compatible endpoint with its
+              base URL and model name. Prefer to stay local? Run Ollama on
+              your own machine. Either way, you keep control of cost,
+              privacy, and latency.
+            </p>
+            <Link className={`${textLink} mt-6`} to="/documentation">
+              Read the provider guide
+              <IoArrowForward aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div
+            className="relative mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center"
+            role="img"
+            aria-label="Spinning globe surrounded by AI provider logos. Drag the globe to spin it."
+          >
+            <div className="relative aspect-square w-[68%] shrink-0">
+              <Globe />
+            </div>
+            <div className="provider-orbit" aria-hidden="true">
+              {outerProviders.map((provider, index) => (
+                <div
+                  key={provider.name}
+                  className="provider-orbit__item"
+                  style={{ "--angle": `${index * 72}deg` } as CSSProperties}
+                >
+                  <div className="provider-orbit__badge">
+                    <img src={provider.icon} alt="" loading="eager" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="provider-orbit provider-orbit--inner" aria-hidden="true">
+              {innerProviders.map((provider, index) => (
+                <div
+                  key={provider.name}
+                  className="provider-orbit__item"
+                  style={{ "--angle": `${24 + index * 90}deg` } as CSSProperties}
+                >
+                  <div className="provider-orbit__badge">
+                    <img src={provider.icon} alt="" loading="eager" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

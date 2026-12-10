@@ -39,7 +39,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-0 z-50 bg-[rgba(247,243,234,0.72)] backdrop-blur-xl backdrop-saturate-125"
+      className="sticky top-0 z-50 bg-transparent"
     >
       <div className="relative mx-auto flex h-[4.4rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
         <Link
@@ -119,7 +119,7 @@ export default function Navbar() {
                 href="https://github.com/ForgeBuilds/Struct"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[2.35rem] items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-3.5 py-2 text-[0.82rem] font-medium text-cream transition hover:-translate-y-px hover:bg-[#2f2c26]"
+                className="inline-flex min-h-[2.35rem] items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-3.5 py-2 text-[0.82rem] font-medium text-cream transition hover:-translate-y-px hover:bg-white/10"
               >
                 <IoLogoGithub className="h-4 w-4" aria-hidden="true" />
                 GitHub

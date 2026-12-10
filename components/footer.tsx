@@ -15,7 +15,7 @@ const forgeLinks = [
 
 export default function Footer() {
   return (
-    <footer className=" bg-paper py-14 sm:py-16 lg:py-20">
+    <footer className=" bg-paper py-14 sm:py-16 lg:py-30 border-t border-black">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12">
           <div className="sm:col-span-2 lg:col-span-1">

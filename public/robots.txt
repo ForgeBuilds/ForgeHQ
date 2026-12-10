@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Account pages are private app state, not content.
+Disallow: /account
+Disallow: /Account
+
+Sitemap: https://forgebuilds.github.io/ForgeHQ/sitemap.xml

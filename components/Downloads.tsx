@@ -91,9 +91,9 @@ function PlatformIcon({ os }: { os: OsKey }) {
 }
 
 const primaryButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-[#2f2c26]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
 const quietButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/35";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/10";
 const monoLabel =
   "font-mono text-[0.64rem] uppercase tracking-[0.15em] text-faint";
 const textLink =
@@ -480,6 +480,8 @@ export default function Downloads() {
           <div>
             <p className="text-[0.85rem] text-muted">
               Looking for an older build or release notes?
+              If a supported build seems to be missing please <br></br> 
+              visit the releases page in our github repository
             </p>
             <a
               href={RELEASES_PAGE}
